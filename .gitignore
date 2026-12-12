@@ -1,0 +1,14 @@
+/target/
+*.lockfile
+__pycache__/
+.venv/
+trials*/
+blind*/
+before.png
+after.png
+.env
+.env.*
+*.pem
+*.key
+*.writing
+preview.png

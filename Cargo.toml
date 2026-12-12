@@ -1,0 +1,41 @@
+[package]
+name = "celforge"
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+description = "Cinematic pixel art and animation editor for AI agents and people"
+repository = "https://github.com/Zsoltusa09/CelForge-Test"
+default-run = "celforge"
+
+[dependencies]
+flate2 = "1.1"
+serde = {version="1", features=["derive","rc"]}
+serde_json = "1"
+png = "0.17"
+base64 = "0.22"
+fs2 = "0.4"
+minifb = {version="0.28",optional=true,default-features=false,features=["x11"]}
+font8x8 = {version="0.3",optional=true}
+
+[features]
+editor=["dep:minifb","dep:font8x8"]
+
+[[bin]]
+name="cel-editor"
+path="src/bin/editor.rs"
+required-features=["editor"]
+
+[profile.release]
+opt-level="s"
+lto=true
+codegen-units=1
+strip=true
+
+[profile.speed]
+inherits = "release"
+opt-level = 3
+
+[profile.small]
+inherits = "release"
+opt-level = "z"
+panic = "abort"
