@@ -10,7 +10,21 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     with zipfile.ZipFile(sys.argv[1]) as z:
         assert z.testzip() is None
-        assert set(z.namelist()) == {'celforge-test/'+name for name in
+        extra = set()
+        if b'Pixel-Art-216' in z.read('celforge-test/SKILL.md'):
+            refs = 'celforge-test/references/'
+            pack = refs+'Pixel-Art-216/'
+            sheets = json.loads(z.read(refs+'index.json'))
+            assert set(sheets) == set('1234') and all(len(v)==64 for v in sheets.values())
+            images = {name for sheet in sheets.values() for name in sheet}
+            assert len(images)==256
+            sequences = json.loads(z.read(pack+'sequences.json'))
+            assert len(sequences)==16 and all(v and set(v)<=images for v in sequences.values())
+            extra = {refs+'index.json', *(refs+f'overview-{i}.jpg' for i in sheets)}
+            extra.update(pack+n for n in ('README.md','metadata.jsonl','viewer.html','sequences.json'))
+            extra.update(pack+n for n in images)
+            extra.update(pack+n[:-4]+'.txt' for n in images)
+        assert set(z.namelist()) == extra | {'celforge-test/'+name for name in
             ('SKILL.md','scripts/run.py','LICENSE','THIRD_PARTY.txt','bin/celforge','bin/sha256.txt')}
         z.extractall(root)
     def run(rows,*args):
@@ -32,4 +46,4 @@ with tempfile.TemporaryDirectory() as tmp:
     assert b'acTL' in (root/'sample.apng').read_bytes()
     tools = run([dict(jsonrpc='2.0',id=1,method='tools/list')],'mcp')[0]
     assert [t['name'] for t in tools['result']['tools']]==['edit','inspect','view','export']
-print('Minimal ZIP, offline CLI, export, metrics, disabled references and MCP passed')
+print('Standalone ZIP, offline CLI, export, metrics, disabled engine reference API and MCP passed')

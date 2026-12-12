@@ -1,0 +1,128 @@
+{
+  "vfx/fire": [
+    "vfx/fire/01.png",
+    "vfx/fire/02.png",
+    "vfx/fire/03.png",
+    "vfx/fire/04.png",
+    "vfx/fire/05.png",
+    "vfx/fire/06.png"
+  ],
+  "vfx/electricity": [
+    "vfx/electricity/01.png",
+    "vfx/electricity/02.png",
+    "vfx/electricity/03.png",
+    "vfx/electricity/04.png",
+    "vfx/electricity/05.png",
+    "vfx/electricity/06.png"
+  ],
+  "vfx/gold": [
+    "vfx/gold/01.png",
+    "vfx/gold/02.png",
+    "vfx/gold/03.png",
+    "vfx/gold/04.png",
+    "vfx/gold/05.png",
+    "vfx/gold/06.png"
+  ],
+  "vfx/portal": [
+    "vfx/portal/01.png",
+    "vfx/portal/02.png",
+    "vfx/portal/03.png",
+    "vfx/portal/04.png",
+    "vfx/portal/05.png",
+    "vfx/portal/06.png"
+  ],
+  "characters/run": [
+    "characters/run/01.png",
+    "characters/run/02.png",
+    "characters/run/03.png",
+    "characters/run/04.png",
+    "characters/run/05.png",
+    "characters/run/06.png"
+  ],
+  "characters/lift": [
+    "characters/lift/01.png",
+    "characters/lift/02.png",
+    "characters/lift/03.png",
+    "characters/lift/04.png",
+    "characters/lift/05.png",
+    "characters/lift/06.png"
+  ],
+  "characters/spin": [
+    "characters/spin/01.png",
+    "characters/spin/02.png",
+    "characters/spin/03.png",
+    "characters/spin/04.png",
+    "characters/spin/05.png",
+    "characters/spin/06.png"
+  ],
+  "characters/vault": [
+    "characters/vault/01.png",
+    "characters/vault/02.png",
+    "characters/vault/03.png",
+    "characters/vault/04.png",
+    "characters/vault/05.png",
+    "characters/vault/06.png"
+  ],
+  "animals/fox": [
+    "animals/fox/01.png",
+    "animals/fox/02.png",
+    "animals/fox/03.png",
+    "animals/fox/04.png",
+    "animals/fox/05.png",
+    "animals/fox/06.png"
+  ],
+  "animals/owl": [
+    "animals/owl/01.png",
+    "animals/owl/02.png",
+    "animals/owl/03.png",
+    "animals/owl/04.png",
+    "animals/owl/05.png",
+    "animals/owl/06.png"
+  ],
+  "animals/koi": [
+    "animals/koi/01.png",
+    "animals/koi/02.png",
+    "animals/koi/03.png",
+    "animals/koi/04.png",
+    "animals/koi/05.png",
+    "animals/koi/06.png"
+  ],
+  "animals/horse": [
+    "animals/horse/01.png",
+    "animals/horse/02.png",
+    "animals/horse/03.png",
+    "animals/horse/04.png",
+    "animals/horse/05.png",
+    "animals/horse/06.png"
+  ],
+  "animals/frog": [
+    "animals/frog/01.png",
+    "animals/frog/02.png",
+    "animals/frog/03.png",
+    "animals/frog/04.png",
+    "animals/frog/05.png",
+    "animals/frog/06.png"
+  ],
+  "animals/dog": [
+    "animals/dog/01.png",
+    "animals/dog/02.png",
+    "animals/dog/03.png",
+    "animals/dog/04.png",
+    "animals/dog/05.png",
+    "animals/dog/06.png"
+  ],
+  "motion/flight": [
+    "motion/flight/01.png",
+    "motion/flight/02.png",
+    "motion/flight/03.png",
+    "motion/flight/04.png",
+    "motion/flight/05.png"
+  ],
+  "motion/jump": [
+    "motion/jump/01.png",
+    "motion/jump/02.png",
+    "motion/jump/03.png",
+    "motion/jump/04.png",
+    "motion/jump/05.png"
+  ]
+}

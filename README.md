@@ -1,12 +1,16 @@
 # CelForge Test
 
-An independent, minimal copy of the [CelForge Cinematics](https://github.com/Zsoltusa09/CelForge-Cinematics) Rust program at commit 84f95af. Includes the native editor, CLI, MCP adapter and a short, style-neutral skill. No artwork, tutorial catalog, sample films or drawing guides are included.
+The CelForge Test skill uses **Pixel-Art-216** as its visual target. Before starting, the agent must inspect four overview sheets covering all 256 images, then open the closest originals and relevant motion sequences. It checks the animation against them again before delivery.
 
-[Download the skill](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-1/celforge-test.zip) · [Linux editor and CLI](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-1/CelForge-Test-linux-x86_64.zip) · [Checksums](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-1/SHA256SUMS.txt)
+The [reference collection](.agents/skills/celforge-test/references/Pixel-Art-216) contains AI-generated images and 16 ordered sequences. The supplied pack does not specify a separate artwork license. The Rust editor, CLI and MCP adapter come from [CelForge Cinematics](https://github.com/Zsoltusa09/CelForge-Cinematics) at commit 84f95af.
+
+[Download the skill](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-2/celforge-test.zip) · [Linux editor and CLI](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-2/CelForge-Test-linux-x86_64.zip) · [Checksums](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-2/SHA256SUMS.txt)
 
 ## Use the skill
 
-Extract the ZIP into a fresh project's `.agents/skills/` directory and start a new session with `$celforge-test`. For an isolated comparison, keep the other CelForge skills out of that session. The ZIP includes the Linux x86-64 CLI and a Python 3 launcher. On other platforms set `CELFORGE_TEST_BIN` to your own Test build.
+Use an agent with local image viewing. Extract the entire ZIP into a fresh project's `.agents/skills/` directory and start a new session with `$celforge-test`. For an isolated comparison, keep the other CelForge skills out of that session. The ZIP includes the Linux x86-64 CLI and a Python 3 launcher. On other platforms set `CELFORGE_TEST_BIN` to your own Test build.
+
+For comparison, the [earlier skill without images](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-1/celforge-test.zip) remains available.
 
 ## Build from source
 
