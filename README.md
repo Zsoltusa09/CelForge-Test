@@ -1,10 +1,12 @@
 # CelForge Test
 
-The CelForge Test skill uses **Pixel-Art-216** as its visual target. Before starting, the agent must inspect four overview sheets covering all 256 images, then open the closest originals and relevant motion sequences. It checks the animation against them again before delivery.
+The CelForge Test skill uses **Pixel-Art-216** as its visual target. Before starting, the agent must inspect four overview sheets covering all 256 images, then open the closest originals and relevant motion sequences. The images are style references only. The agent must create original artwork entirely in CelForge.
+
+The skill requires detailed cinematic realism, lighting and shadows across the whole scene, and dedicated work on every asset and transition. The agent must compare every screenshot against the selected references, remake flawed parts and review the result again. These are instructions for the agent. The renderer does not automatically judge visual quality.
 
 The [reference collection](.agents/skills/celforge-test/references/Pixel-Art-216) contains AI-generated images and 16 ordered sequences. The supplied pack does not specify a separate artwork license. The Rust editor, CLI and MCP adapter come from [CelForge Cinematics](https://github.com/Zsoltusa09/CelForge-Cinematics) at commit 84f95af.
 
-[Download the skill](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-2/celforge-test.zip) · [Linux editor and CLI](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-2/CelForge-Test-linux-x86_64.zip) · [Checksums](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-2/SHA256SUMS.txt)
+[Download the skill](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-3/celforge-test.zip) · [Linux editor and CLI](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-3/CelForge-Test-linux-x86_64.zip) · [Checksums](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-3/SHA256SUMS.txt)
 
 ## Use the skill
 
