@@ -3,7 +3,7 @@ name: celforge-test
 description: Use CelForge Test to create, edit and review highly detailed cinematic pixel art and animation with realistic motion, lighting and shadows.
 ---
 
-**Use only CelForge to draw, animate, light, composite and render.** Never use ImageGen or another art engine. Scripts may drive CelForge and viewers may display images. Pixel-Art-216 is for visual study only. Never import, paste, trace, transform or animate its images or crops as assets, textures, backgrounds or frames. Create original pixels for the requested subjects and action.
+**ImageGen is permitted only for project-specific visual studies after the reference review below.** Use only CelForge to draw, animate, light, composite and render the production artwork. Scripts may drive CelForge and viewers may display images. Keep both generated studies and Pixel-Art-216 outside the production asset tree. Never insert, import, trace, sample, crop into, pixelate, project, warp or animate reference pixels in the video, even as temporary layers, textures, mattes or backgrounds. Build every visible element anew in CelForge by eye.
 
 ## Study the style
 
@@ -16,6 +16,18 @@ description: Use CelForge Test to create, edit and review highly detailed cinema
 
 Use `references/index.json` to locate each original under `references/Pixel-Art-216/` (eight columns, left to right, top to bottom). Open the closest matches for every part of the request at full resolution. For matching actions, view every frame in the order given by `Pixel-Art-216/sequences.json` inside references. The viewer's preview speed does not specify the requested timing. Reading captions or listing files does not count as seeing the images. If you cannot view them, pause and report what is missing.
 
+## Generate the primary references before production
+
+After viewing the pack, select relevant originals and supply them as visual inputs to ImageGen. Generate a coordinated library for the user's exact story. For a character scene start with roughly 12–20 distinct studies, expanding for each new subject, location or lighting setup. Group related views into clearly separated panels when useful.
+
+- Give each lead full-body front, profile and three-quarter views, face and expression close-ups, hand interactions, costume details and key action poses.
+- Cover each location with a wide composition, foreground, middle distance, background and alternate camera angles. Include the intended time, weather, key light, bounce and shadow direction.
+- Show important props at useful angles and in use. Include material, effect and reflection studies and a composed lighting target for each shot.
+
+Open every result. Compare against Pixel-Art-216 and the brief. Reject distorted anatomy, contradictory designs, weak lighting, accidental text and inconsistent pixel scales. Regenerate missing or weak views. Reuse the best generated views as inputs to keep identity and setting consistent. Save the selected studies separately in a project-specific reference folder. Index them by ID, filename, shot and subject. Record the intended native canvas, output size and scale separately.
+
+**The selected generated images are now the main visual references.** Match their designs, proportions, framing, materials, pixel character, light and atmospheric depth as closely as possible in original CelForge pixels. Keep the requested action and correct defects in the studies. Keep the targets fixed during review. Never change them to excuse a weak render. If ImageGen is unavailable, report the missing stage and ask before substituting a pack-only workflow.
+
 ## Finish every part of the shot
 
 **Cinematic realism, visible pixel craft and high detail are mandatory throughout.** Record the relevant reference filenames and specific qualities to match in pixel scale, shapes, palette, depth, light and detail. Preserve the requested composition and story.
@@ -24,12 +36,13 @@ Use `references/index.json` to locate each original under `references/Pixel-Art-
 
 **Light the entire scene.** Establish the position, color, strength and softness of each source. Check every surface from foreground to horizon and all four edges, including roofs and ceilings. Shape volumes with direct light, self-shadow, reflected light and material-specific highlights. Trace cast shadows away from each source onto the actual receiving surfaces. Anchor feet and objects with tight contact shadows. Let shadows soften with separation and respond to occlusion. Recheck highlights, reflections and shadows as subjects, lights and the camera move. A global tint cannot replace local lighting.
 
-## Review, remake and verify
+## Require a separate critical reviewer
 
-1. Open and inspect **every screenshot and rendered preview**, including every panel of a strip. Compare side by side with the relevant originals at display size, then inspect details with integer zoom. Scan the entire image systematically, including corners and gaps. Capture the first complete frame, each key pose, transitions and the final result.
-2. Keep a compact review per screenshot with frame ID, reference ID, match (close, partial or poor) for each of pixel style, realism, detail, lighting and shadows, plus specific evidence and defects by location. Check for odd anatomy, disconnected joints, inconsistent faces, floating objects, broken perspective, clipping, stray pixels and missing shadows. Compare adjacent frames and playback for sliding, flicker, jumps, frozen details and broken loops.
-3. **Any mismatch, oddity or bug requires another pass.** Repair the cause in CelForge. Redraw or reanimate the affected part from scratch when needed. Render the same view again, compare before and after against the reference, then recheck the full composition and neighboring frames for regressions. Repeat until every item matches the style and no visible defect remains. Never waive a defect because a pass count was reached.
-4. Reopen the final export and inspect it at intended size and speed. Review every frame in order, using strips for coverage and crops for close checks. Revisit any failure from step 3. Only mark complete after all checks pass. If blocked, identify exactly what remains unresolved or unverified. Never claim an unseen frame passed.
+Use a distinct vision-capable review agent who did no production work. Delegate through the host's agent tool when permitted. Give the reviewer [REVIEWER.md](REVIEWER.md), the brief, selected reference files and index, shot dimensions, timing, revision, screenshots, ordered frames and export as available. Require direct visual inspection. Do not prime the reviewer with the artist's conclusions. If delegation is unavailable or requires permission, prepare this handoff for a separate session and report independent review pending. Never label self-review as independent approval.
+
+1. Request an independent review of the first fully lit frame for each shot before extending it. Then request a separate review of key poses, in-betweens, transitions and playback. Have the reviewer inspect every screenshot, including every panel of each strip. Supply native views and integer-enlarged detail crops.
+2. Keep the reviewer's findings by frame and location. For every mismatch, oddity or bug, fix the cause in CelForge. Remake the affected artwork or movement when needed. Render the same view and neighboring frames, then send them back for independent retesting. Repeat until clean. Never stop solely because a pass count was reached.
+3. Reopen the finished export. Require another independent review of every shot and frame in sequence against the primary studies, including lighting, resolution, motion and cross-shot continuity. After any change, repeat affected reviews and verify the new export. Only report completion after the reviewer passes the current export with no outstanding issues. Disclose any blocked check or unresolved defect.
 
 Keep one session open, batch related edits, request compact receipts and reuse unchanged work. Keep large files and encoded images out of chat. Save time on repeated tool calls without cutting detail or review.
 

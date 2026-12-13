@@ -25,7 +25,9 @@ with tempfile.TemporaryDirectory() as tmp:
             extra.update(pack+n for n in images)
             extra.update(pack+n[:-4]+'.txt' for n in images)
         assert set(z.namelist()) == extra | {'celforge-test/'+name for name in
-            ('SKILL.md','scripts/run.py','LICENSE','THIRD_PARTY.txt','bin/celforge','bin/sha256.txt')}
+            ('SKILL.md','REVIEWER.md','scripts/run.py','LICENSE','THIRD_PARTY.txt','bin/celforge','bin/sha256.txt')}
+        assert b'[REVIEWER.md](REVIEWER.md)' in z.read('celforge-test/SKILL.md')
+        assert b'UNVERIFIED' in z.read('celforge-test/REVIEWER.md')
         z.extractall(root)
     def run(rows,*args):
         data = ''.join(json.dumps(r)+'\n' for r in rows)
