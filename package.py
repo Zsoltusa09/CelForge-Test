@@ -16,7 +16,7 @@ if (platform.system(), platform.machine()) != ('Linux', 'x86_64'):
 skill = root / '.agents/skills/celforge-test'
 cli = root / 'target/release/celforge'
 editor = root / 'target/release/cel-editor'
-files = {'SKILL.md': skill/'SKILL.md', 'REVIEWER.md': skill/'REVIEWER.md', 'scripts/run.py': skill/'scripts/run.py',
+files = {'SKILL.md': skill/'SKILL.md', 'DRAWING.md': skill/'DRAWING.md', 'REVIEWER.md': skill/'REVIEWER.md', 'scripts/run.py': skill/'scripts/run.py',
          'bin/celforge': cli, 'LICENSE': root/'LICENSE', 'THIRD_PARTY.txt': root/'THIRD_PARTY.txt'}
 refs = skill/'references'
 pack = refs/'Pixel-Art-216'
