@@ -6,11 +6,13 @@ The skill requires detailed cinematic realism, lighting and shadows across the w
 
 The [reference collection](.agents/skills/celforge-test/references/Pixel-Art-216) contains AI-generated images and 16 ordered sequences. The supplied pack does not specify a separate artwork license. The Rust editor, CLI and MCP adapter come from [CelForge Cinematics](https://github.com/Zsoltusa09/CelForge-Cinematics) at commit 84f95af.
 
-[Download the two-agent skill](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-5/celforge-test.zip) · [Linux editor and CLI](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-5/CelForge-Test-linux-x86_64.zip) · [Checksums](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-5/SHA256SUMS.txt)
+[Download the two-agent upgrade](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/two-agent-guides/celforge-test-guides.zip) · [Linux editor and CLI](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-4/CelForge-Test-linux-x86_64.zip)
 
 ## Use the skill
 
-Download the skill ZIP above or build it from source. Use an agent with local image viewing. Extract the entire ZIP into a fresh project's `.agents/skills/` directory and start a new session with `$celforge-test`. For an isolated comparison, keep the other CelForge skills out of that session. The ZIP includes the Linux x86-64 CLI and a Python 3 launcher. On other platforms set `CELFORGE_TEST_BIN` to your own Test build.
+For an existing CelForge Test installation with Pixel-Art-216, extract the upgrade into `.agents/skills/` and replace the Markdown files in `celforge-test/`. The upgrade contains only SKILL.md, DRAWING.md and REVIEWER.md. Keep the existing runtime and references.
+
+For a new installation, build the full skill ZIP from source below. Use an agent with local image viewing. Extract the entire ZIP into a fresh project's `.agents/skills/` directory and start a new session with `$celforge-test`. For an isolated comparison, keep the other CelForge skills out of that session. The ZIP includes the Linux x86-64 CLI and a Python 3 launcher. On other platforms set `CELFORGE_TEST_BIN` to your own Test build.
 
 For comparison, the [earlier skill without images](https://raw.githubusercontent.com/Zsoltusa09/CelForge-Test/downloads-test-1/celforge-test.zip) remains available.
 
