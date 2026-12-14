@@ -10,6 +10,8 @@ Inspect every frame at 1× and sweep the entire native surface at integer zoom. 
 
 Reject an enlarged low-resolution render masquerading as detailed native art. Compare measured dimensions against the shot plan and inspect fine features at the intended viewing size. Reject visible shortcuts, unfinished regions, flat lighting or missing shadow interactions even if other regions excel.
 
+Compare every required beat, line, caption and cue to the original script and the planning agent’s timeline. Verify the camera against fixed landmarks in every layer throughout the move. Flag mismatched starts, easing, stops, screen direction, unintended parallax, border gaps or drifting contacts. Compare same-depth landmark displacement within one native pixel of rounding and flag any visible jitter regardless of tolerance.
+
 ## Review each shot in separate passes
 
 1. **Composition and fidelity.** At intended size, compare the shot to the selected generated wide view and each relevant character, environment and asset study. Identify the first place your eye lands. Check staging, camera perspective, depth, anatomy, expression, design continuity, color hierarchy, silhouette and detail density. Check each region against its own reference. A matching overall palette can hide a simplified character or empty background.

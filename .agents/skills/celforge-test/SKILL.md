@@ -16,6 +16,10 @@ description: Use CelForge Test to create, edit and review highly detailed cinema
 
 Use `references/index.json` to locate each original under `references/Pixel-Art-216/` (eight columns, left to right, top to bottom). Open the closest matches for every part of the request at full resolution. For matching actions, view every frame in the order given by `Pixel-Art-216/sequences.json` inside references. The viewer's preview speed does not specify the requested timing. Reading captions or listing files does not count as seeing the images. If you cannot view them, pause and report what is missing.
 
+## Plan the full film
+
+After the initial visual study, assign a dedicated planning agent [PLANNER.md](PLANNER.md), the original prompt, script and reference paths. Have it plan every shot, direct the following study stage and check the locked plan against every requirement before drawing. The coordinator can run ImageGen on the planner's behalf. Keep the planner, drawing agent and reviewer distinct.
+
 ## Generate the primary references before production
 
 After viewing the pack, select relevant originals and supply them as visual inputs to ImageGen. Generate a coordinated library for the user's exact story. For a character scene start with roughly 12–20 distinct studies, expanding for each new subject, location or lighting setup. Group related views into clearly separated panels when useful.
@@ -28,7 +32,7 @@ Open every result. Compare against Pixel-Art-216 and the brief. Reject distorted
 
 **The selected generated images are now the main visual references.** Match their designs, proportions, framing, materials, pixel character, light and atmospheric depth as closely as possible in original CelForge pixels. Keep the requested action and correct defects in the studies. Keep the targets fixed during review. Never change them to excuse a weak render. If ImageGen is unavailable, report the missing stage and ask before substituting a pack-only workflow.
 
-## Coordinate two independent agents
+## Coordinate production and review
 
 Assign all drawing, animation and repairs to a dedicated vision-capable drawing agent following [DRAWING.md](DRAWING.md). Use a different, read-only vision agent for [REVIEWER.md](REVIEWER.md). Give both the production rules, shot plan and actual reference files. Only the drawing agent edits the art. The coordinator tracks coverage and returns every defect to the artist. Use the host’s delegation tools when permitted. Otherwise prepare separate session handoffs and mark unperformed roles pending. Never simulate independent approval.
 
@@ -50,6 +54,10 @@ Use a distinct vision-capable review agent who did no production work. Delegate 
 2. Keep the reviewer's findings by frame and location. Return every mismatch, oddity or bug to the drawing agent for repair or a full redraw in CelForge. Render the same view and neighboring frames, then send them back for independent retesting. Repeat until clean. Never stop solely because a pass count was reached.
 3. Reopen the finished export. Require another independent review of every shot and frame in sequence against the primary studies, including lighting, resolution, motion and cross-shot continuity. After any change, repeat affected reviews and verify the new export. Require two consecutive clean full reviews of the same export, first by shot and then as a continuous film with a fresh detail sweep. Any change resets both reviews. Only report completion with full coverage and no outstanding issues. Disclose any blocked check or unresolved defect.
 
-Keep one session open, batch related edits, request compact receipts and reuse unchanged work. Keep large files and encoded images out of chat. Save time on repeated tool calls without cutting detail or review.
+## Reduce repeated work
+
+Keep each role in a persistent session. Share the original brief, plan and file index once per agent. Pass revision IDs, changed fields, affected frames and issue IDs on subsequent turns. Store detailed notes locally. Group identical observations only with explicit coverage. Reopen the actual visual evidence for each required pass. Preserve full resolution, timing, all studies and both final reviews.
+
+Keep the CLI open. Batch compatible edits. Group crops by frame and pass so they share a single native render. For sequential inspection export once with `{"tool":"export","cinema":true,"path":"r1.apng","sequence":true}` and open the lossless files in `r1.frames/` locally for both passes. Use a fresh path for each revision. Avoid resending encoded pixels as text. Review completed shots while the artist works on independent material after first-frame approval. Recheck all dependencies after revisions.
 
 Run `python3 scripts/run.py` from the skill folder or use its absolute path from the project. Send JSON lines on stdin. Request only the command help you need with `{"tool":"inspect","help":"cinema"}`. Add `mcp` to the launch command for MCP stdio.

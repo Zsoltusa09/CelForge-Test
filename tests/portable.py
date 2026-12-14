@@ -25,7 +25,8 @@ with tempfile.TemporaryDirectory() as tmp:
             extra.update(pack+n for n in images)
             extra.update(pack+n[:-4]+'.txt' for n in images)
         assert set(z.namelist()) == extra | {'celforge-test/'+name for name in
-            ('SKILL.md','DRAWING.md','REVIEWER.md','scripts/run.py','LICENSE','THIRD_PARTY.txt','bin/celforge','bin/sha256.txt')}
+            ('SKILL.md','PLANNER.md','DRAWING.md','REVIEWER.md','scripts/run.py','LICENSE','THIRD_PARTY.txt','bin/celforge','bin/sha256.txt')}
+        assert b'[PLANNER.md](PLANNER.md)' in z.read('celforge-test/SKILL.md')
         assert b'[DRAWING.md](DRAWING.md)' in z.read('celforge-test/SKILL.md')
         assert b'1920' in z.read('celforge-test/DRAWING.md')
         assert b'two consecutive clean full reviews' in z.read('celforge-test/REVIEWER.md')

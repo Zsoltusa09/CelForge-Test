@@ -940,6 +940,20 @@ pub struct Session {
     future: Vec<Shot>,
     disk: Option<(std::path::PathBuf, u64)>,
 }
+// Bake an eased move to ordinary keys so existing project readers can play it.
+fn pan_keys(value: &serde_json::Value, frames: u32) -> Result<Track> {
+    let [(first, x, y), (last, end_x, end_y)]: [(u32, f64, f64); 2] =
+        serde_json::from_value(value.clone()).map_err(|_| "expected pan [[frame,x,y],[frame,x,y]]")?;
+    if first >= last || last >= frames || frames > 14400 {
+        return err("pan needs increasing frames within the shot");
+    }
+    Ok((first..=last).map(|frame| {
+        let t = (frame - first) as f64 / (last - first) as f64;
+        let ease = t * t * (3.0 - 2.0 * t);
+        [frame as f32, (x + (end_x - x) * ease) as f32, (y + (end_y - y) * ease) as f32]
+    }).collect())
+}
+
 impl Session {
     pub fn edit(&mut self, q: &serde_json::Value) -> Result<u64> {
         if let Some(path) = q["open"].as_str() {
@@ -991,7 +1005,12 @@ impl Session {
             None => {
                 let mut wire = serde_json::to_value(s).map_err(|e| e.to_string())?;
                 for (k, v) in q["patch"].as_object().ok_or("expected patch")? {
-                    if k=="gait" {
+                    if k == "pan" {
+                        if q["patch"].as_object().unwrap().len() != 1 {
+                            return err("apply pan as a separate patch");
+                        }
+                        wire["camera"] = serde_json::json!(pan_keys(v, s.frames)?);
+                    } else if k=="gait" {
                         if q["patch"].as_object().unwrap().len()!=1{return err("bind the rest mesh in a separate edit")}
                         let mut shot=s.clone();
                         crate::motion::track(&mut shot,v)?;

@@ -11,6 +11,7 @@ const HELP:&str="edit: create {id,w,h,palette,colors}, open path, or {doc,base,k
 #[derive(Default)]
 struct Session {
     cine: cinema::Session,
+    preview: Option<(u32, String, Vec<u8>)>,
     autosave: bool,
     p: Option<Project>,
     h: History,
@@ -79,7 +80,9 @@ impl Session {
     fn transaction(&mut self, tool: &str, q: &Value, mcp: bool) -> Result<Reply> {
         if q["cinema"] == true {
             if tool == "edit" {
-                return Ok(Reply(json!({"rev":self.cine.edit(q)?}), None));
+                let rev = self.cine.edit(q)?;
+                self.preview = None;
+                return Ok(Reply(json!({"rev":rev}), None));
             }
             let s = self
                 .cine
@@ -95,7 +98,6 @@ impl Session {
                     let f = u32::try_from(q["frame"].as_u64().unwrap_or(0))
                         .map_err(|_| "invalid frame")?;
                     let pass = q["pass"].as_str().unwrap_or("beauty");
-                    let raw = s.render(f, pass)?;
                     let [x, y, w, h]: [usize; 4] = if let Some(r) = q.get("rect") {
                         serde_json::from_value(r.clone()).map_err(|_| "bad rect")?
                     } else {
@@ -104,8 +106,14 @@ impl Session {
                     if x >= s.w || y >= s.h || w == 0 || h == 0 || w > s.w - x || h > s.h - y {
                         return err("invalid crop");
                     }
+                    // Retain at most one native RGBA frame for overlapping inspection crops.
+                    if !matches!(&self.preview, Some((frame, kind, _)) if *frame == f && kind == pass) {
+                        self.preview = None;
+                        self.preview = Some((f, pass.to_owned(), s.render(f, pass)?));
+                    }
+                    let raw = &self.preview.as_ref().unwrap().2;
                     let bytes = if w == s.w && h == s.h {
-                        png(w, h, &raw)?
+                        png(w, h, raw)?
                     } else {
                         let mut crop = Vec::new();
                         for row in y..y + h {
@@ -168,7 +176,7 @@ impl Session {
         }
         if tool == "inspect" && q.get("help").is_some() {
             let help=match q["help"].as_str(){
-            Some("cinema")=>"cinema:true on all tools. edit open .cine or create v3, base + patch {layer, lights, camera, wind, chains}, history undo/redo, save path. view frame (from 0), pass beauty/albedo/normal/light/depth/physics/mesh, rect optional. export path .apng, sequence optional.",
+            Some("cinema")=>"cinema:true on all tools. edit open .cine or create v3, base + patch {layer, lights, camera, wind, chains}, or patch.pan [[start,x,y],[end,x,y]] for a smooth replacement camera track, history undo/redo, save path. view frame (from 0), pass beauty/albedo/normal/light/depth/physics/mesh, rect optional. export path .apng, sequence optional.",
             Some("biped")=>"cinema:true patch.gait {layer,action,options,vertices:[[joint,[dx,dy]],...],origin,scale,travel?,trajectory?} binds a single rest mesh. For sprites use biped action options, joint name x y on target frame, bake_motion on blank timeline. inspect motion rig/pose/check, ms optional. view silhouette/onion/sampled.",
             Some("animation")=>"frame id ms; duplicate/linked new source; target.range [first,last]; link source; detach; duration ms; pivot x y; tag name first last direction; play loop/once/pingpong. view mode sampled, count optional.",
             Some("presets")=>"preset track action x y dx dy replaces the named track across the timeline. Actions: breath walk run jump turn sit stand reach hug wave blink talk react. Use follow or limb to bake. reset weather/clips/rig clears metadata, not pixels.",
